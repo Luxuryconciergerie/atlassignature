@@ -1,0 +1,62 @@
+<section class="section">
+
+    <!-- Language Switch -->
+    <div style="margin-bottom:30px;">
+        <button class="btn" onclick="setLang('fr')">FR</button>
+        <button class="btn" onclick="setLang('en')">EN</button>
+    </div>
+
+    <h2 id="title">Entrer en relation</h2>
+    <p id="subtitle">Recevez une estimation confidentielle sous 24h</p>
+
+    <form onsubmit="sendToWhatsApp(); return false;">
+        <input type="text" id="name" placeholder="Nom / Name" required><br><br>
+        <input type="text" id="phone" placeholder="Téléphone / Phone" required><br><br>
+        <textarea id="message" placeholder="Parlez-nous de votre bien / Tell us about your property" required></textarea><br><br>
+
+        <button class="btn" id="submitBtn">Envoyer la demande</button>
+    </form>
+
+</section>
+
+<script>
+
+let currentLang = "fr";
+
+function setLang(lang) {
+    currentLang = lang;
+
+    if(lang === "fr") {
+        document.getElementById("title").innerText = "Entrer en relation";
+        document.getElementById("subtitle").innerText = "Recevez une estimation confidentielle sous 24h";
+        document.getElementById("submitBtn").innerText = "Envoyer la demande";
+    } else {
+        document.getElementById("title").innerText = "Get in touch";
+        document.getElementById("subtitle").innerText = "Receive a confidential estimate within 24h";
+        document.getElementById("submitBtn").innerText = "Send request";
+    }
+}
+
+function sendToWhatsApp() {
+    var name = document.getElementById("name").value;
+    var phone = document.getElementById("phone").value;
+    var message = document.getElementById("message").value;
+
+    var phoneNumber = "212600000000"; // 👉 TON NUMÉRO
+
+    var textFR = "Nouvelle demande Atlas Signature:%0A"
+        + "Nom: " + name + "%0A"
+        + "Téléphone: " + phone + "%0A"
+        + "Projet: " + message;
+
+    var textEN = "New request Atlas Signature:%0A"
+        + "Name: " + name + "%0A"
+        + "Phone: " + phone + "%0A"
+        + "Project: " + message;
+
+    var finalMessage = (currentLang === "fr") ? textFR : textEN;
+
+    window.open("https://wa.me/" + phoneNumber + "?text=" + finalMessage, "_blank");
+}
+
+</script>
